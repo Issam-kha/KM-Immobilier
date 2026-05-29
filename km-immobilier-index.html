@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KM Immobilier — Prestige & Patrimoine au Maroc</title>
+  <meta name="description" content="Agence immobilière haut de gamme au Maroc. Vente, location longue durée et vacances à Marrakech, Casablanca, Tanger et Agadir." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & VARIABLES ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --or:       #C9A96E;
+      --or-light: #E8D5B0;
+      --or-pale:  #F5EDD8;
+      --noir:     #0E0E0E;
+      --noir-soft:#1A1A1A;
+      --encre:    #2B2B2B;
+      --ivoire:   #FAF7F2;
+      --ivoire-2: #F0EBE1;
+      --gris:     #8A8479;
+      --gris-light:#C4BDB3;
+      --blanc:    #FFFFFF;
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Jost', sans-serif;
+
+      --nav-h: 80px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--ivoire);
+      color: var(--encre);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--sans); border: none; background: none; }
+
+    /* ─── UTILITAIRES ─── */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--or);
+      border: 1px solid var(--or-light);
+      padding: 5px 14px;
+      border-radius: 2px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--or);
+      color: var(--noir);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 2px;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: var(--noir); color: var(--or); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid currentColor;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 15px 35px;
+      border-radius: 2px;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-ghost:hover { transform: translateY(-2px); }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--or);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--or);
+    }
+
+    /* ─── ANIMATIONS SCROLL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background var(--transition), box-shadow var(--transition), height var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(10, 10, 10, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(201,169,110,.15);
+      height: 64px;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo .logo-main {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--blanc);
+      letter-spacing: .06em;
+    }
+    .nav-logo .logo-sub {
+      font-family: var(--sans);
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--or);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--blanc); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--or);
+      color: var(--noir) !important;
+      padding: 10px 22px;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      transition: background var(--transition) !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--blanc) !important; color: var(--noir) !important; }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--blanc);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--noir);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--blanc);
+      letter-spacing: .04em;
+      transition: color var(--transition);
+    }
+    .nav-mobile a:hover { color: var(--or); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(10,10,10,.3) 0%, rgba(10,10,10,.1) 40%, rgba(10,10,10,.7) 100%),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+
+    /* Motif décoratif géométrique */
+    .hero-ornament {
+      position: absolute;
+      top: 140px;
+      right: 80px;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(201,169,110,.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-ornament::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(201,169,110,.15);
+      border-radius: 50%;
+    }
+    .hero-ornament::after {
+      content: '';
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(201,169,110,.1);
+      border-radius: 50%;
+    }
+    .hero-ornament-inner {
+      width: 6px;
+      height: 6px;
+      background: var(--or);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(201,169,110,.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-bottom: 80px;
+    }
+    .hero-content .container {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: flex-end;
+      gap: 60px;
+    }
+
+    .hero-text .hero-tag {
+      margin-bottom: 24px;
+      border-color: rgba(201,169,110,.4);
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 88px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--blanc);
+      letter-spacing: .02em;
+      margin-bottom: 28px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--or-light);
+    }
+
+    .hero-subtitle {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: .06em;
+      color: rgba(255,255,255,.7);
+      max-width: 420px;
+      margin-bottom: 44px;
+      line-height: 1.8;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-ctas .btn-ghost {
+      color: rgba(255,255,255,.85);
+      border-color: rgba(255,255,255,.3);
+    }
+    .hero-ctas .btn-ghost:hover {
+      background: rgba(255,255,255,.08);
+      color: var(--blanc);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      text-align: right;
+    }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--blanc);
+      line-height: 1;
+      display: block;
+    }
+    .hero-stat-label {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--or);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+    .hero-scroll span {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(201,169,110,.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.6); opacity: 0.4; }
+    }
+
+    /* ─── SEARCH BAR ─── */
+    .search-section {
+      background: var(--noir-soft);
+      padding: 0;
+      position: sticky;
+      top: 64px;
+      z-index: 50;
+      border-bottom: 1px solid rgba(201,169,110,.12);
+    }
+    .search-inner {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .search-tabs {
+      display: flex;
+      border-right: 1px solid rgba(255,255,255,.08);
+      flex-shrink: 0;
+    }
+    .search-tab {
+      padding: 22px 28px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition);
+      border-bottom: 2px solid transparent;
+      background: none;
+    }
+    .search-tab.active {
+      color: var(--or);
+      border-bottom-color: var(--or);
+    }
+
+    .search-fields {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 0;
+    }
+    .search-field {
+      flex: 1;
+      border-right: 1px solid rgba(255,255,255,.07);
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .search-field label {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 4px;
+    }
+    .search-field select,
+    .search-field input {
+      background: none;
+      border: none;
+      outline: none;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,.85);
+      width: 100%;
+      cursor: pointer;
+    }
+    .search-field select option { background: var(--noir-soft); }
+
+    .search-submit {
+      background: var(--or);
+      color: var(--noir);
+      padding: 0 36px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: background var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .search-submit:hover { background: var(--blanc); }
+    .search-submit svg { width: 16px; height: 16px; }
+
+    /* ─── FEATURED PROPERTIES ─── */
+    .featured {
+      padding: 120px 0 100px;
+      background: var(--ivoire);
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+      gap: 20px;
+    }
+    .section-header-left { max-width: 540px; }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 300;
+      color: var(--noir);
+      line-height: 1.1;
+      margin-top: 16px;
+      letter-spacing: .01em;
+    }
+    .section-title em { font-style: italic; color: var(--or); }
+    .section-link {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gris);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color var(--transition), gap var(--transition);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--gris-light);
+    }
+    .section-link:hover { color: var(--or); gap: 16px; border-color: var(--or); }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .property-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--noir);
+      cursor: pointer;
+    }
+    .property-card:first-child {
+      grid-row: span 2;
+    }
+
+    .property-card-img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.8s ease;
+      filter: brightness(.9);
+    }
+    .property-card:first-child .property-card-img {
+      min-height: 642px;
+    }
+    .property-card:hover .property-card-img {
+      transform: scale(1.06);
+      filter: brightness(.7);
+    }
+
+    .property-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,.9) 0%, rgba(10,10,10,.1) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      transition: padding var(--transition);
+    }
+    .property-card:hover .property-overlay { padding-bottom: 40px; }
+
+    .property-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--or);
+      color: var(--noir);
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 1px;
+    }
+
+    .property-fav {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .property-fav:hover { background: var(--or); border-color: var(--or); }
+    .property-fav svg { width: 14px; height: 14px; stroke: var(--blanc); fill: none; }
+
+    .property-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .property-meta-item {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,.6);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .property-meta-item svg { width: 12px; height: 12px; stroke: var(--or); fill: none; }
+
+    .property-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--blanc);
+      line-height: 1.2;
+      margin-bottom: 6px;
+      letter-spacing: .02em;
+    }
+    .property-card:first-child .property-name { font-size: 30px; }
+
+    .property-location {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: .1em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .property-price {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--blanc);
+    }
+    .property-card:first-child .property-price { font-size: 26px; }
+
+    /* ─── DESTINATIONS ─── */
+    .destinations {
+      padding: 100px 0;
+      background: var(--noir);
+      overflow: hidden;
+    }
+    .destinations .section-label { color: var(--or); }
+    .destinations .section-title { color: var(--blanc); }
+    .destinations .section-title em { color: var(--or-light); }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 64px;
+    }
+
+    .destination-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .destination-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease, filter 0.8s ease;
+      filter: brightness(.65) saturate(.9);
+    }
+    .destination-card:hover .destination-img {
+      transform: scale(1.08);
+      filter: brightness(.45) saturate(.8);
+    }
+    .destination-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 24px;
+      background: linear-gradient(to top, rgba(10,10,10,.8) 0%, transparent 60%);
+    }
+    .destination-count {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .destination-card:hover .destination-count { opacity: 1; transform: translateY(0); }
+    .destination-name {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--blanc);
+      letter-spacing: .04em;
+      line-height: 1.1;
+    }
+    .destination-cta {
+      margin-top: 12px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--or);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .destination-card:hover .destination-cta { opacity: 1; transform: translateY(0); }
+    .destination-cta::after { content: '→'; }
+
+    /* ─── STATS ─── */
+    .stats-section {
+      padding: 100px 0;
+      background: var(--ivoire-2);
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-section::before {
+      content: 'KM';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--serif);
+      font-size: 320px;
+      font-weight: 300;
+      color: rgba(201,169,110,.06);
+      white-space: nowrap;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      position: relative;
+    }
+    .stat-card {
+      padding: 48px 32px;
+      background: var(--blanc);
+      text-align: center;
+      transition: background var(--transition);
+    }
+    .stat-card:hover { background: var(--or-pale); }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--noir);
+      line-height: 1;
+      display: block;
+    }
+    .stat-suffix {
+      font-size: 32px;
+      color: var(--or);
+    }
+    .stat-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-top: 12px;
+      display: block;
+    }
+
+    /* ─── SERVICES ─── */
+    .services {
+      padding: 120px 0;
+      background: var(--ivoire);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 72px;
+    }
+    .service-card {
+      padding: 48px 40px;
+      background: var(--blanc);
+      transition: background var(--transition), transform var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--or);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { background: var(--or-pale); transform: translateY(-4px); }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 28px;
+      color: var(--or);
+    }
+    .service-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1; }
+
+    .service-num {
+      position: absolute;
+      top: 28px;
+      right: 32px;
+      font-family: var(--serif);
+      font-size: 64px;
+      font-weight: 300;
+      color: rgba(201,169,110,.1);
+      line-height: 1;
+    }
+
+    .service-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--noir);
+      margin-bottom: 16px;
+      letter-spacing: .02em;
+    }
+    .service-desc {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gris);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .service-link {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--or);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap var(--transition);
+    }
+    .service-link:hover { gap: 14px; }
+    .service-link::after { content: '→'; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials {
+      padding: 120px 0;
+      background: var(--noir-soft);
+      position: relative;
+    }
+    .testimonials .section-label { color: var(--or); }
+    .testimonials .section-title { color: var(--blanc); }
+
+    .testimonials-slider {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+      padding: 44px 40px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .testimonial-card:hover {
+      background: rgba(201,169,110,.06);
+      border-color: rgba(201,169,110,.2);
+    }
+    .testimonial-quote {
+      font-family: var(--serif);
+      font-size: 56px;
+      color: var(--or);
+      line-height: .8;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .testimonial-text {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,.8);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .testimonial-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--or);
+      margin-bottom: 24px;
+    }
+    .testimonial-author {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      color: var(--blanc);
+      text-transform: uppercase;
+      display: block;
+    }
+    .testimonial-origin {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: .14em;
+      color: var(--or);
+      text-transform: uppercase;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ─── OWNER CTA ─── */
+    .owner-cta {
+      padding: 120px 0;
+      background: var(--ivoire);
+      position: relative;
+      overflow: hidden;
+    }
+    .owner-cta-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+    }
+    .owner-cta-img {
+      position: relative;
+    }
+    .owner-cta-img img {
+      height: 520px;
+      object-fit: cover;
+    }
+    .owner-cta-img::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: -20px;
+      bottom: -20px;
+      border: 1px solid var(--or-light);
+      z-index: -1;
+    }
+    .owner-cta-text .section-label { margin-bottom: 20px; }
+    .owner-cta-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 3.5vw, 52px);
+      font-weight: 300;
+      color: var(--noir);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: .01em;
+    }
+    .owner-cta-title em { font-style: italic; color: var(--or); }
+    .owner-cta-desc {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--gris);
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+    .owner-promises {
+      list-style: none;
+      margin-bottom: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .owner-promises li {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--encre);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .owner-promises li::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--or);
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--noir);
+      padding: 80px 0 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand .logo-main {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--blanc);
+      letter-spacing: .06em;
+    }
+    .footer-brand .logo-sub {
+      font-family: var(--sans);
+      font-size: 8px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--or);
+      display: block;
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+    .footer-brand p {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,.45);
+      line-height: 1.8;
+      max-width: 280px;
+      margin-bottom: 28px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .footer-social:hover { border-color: var(--or); background: var(--or); }
+    .footer-social svg { width: 14px; height: 14px; stroke: rgba(255,255,255,.7); fill: none; }
+    .footer-social:hover svg { stroke: var(--noir); }
+
+    .footer-col-title {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 24px;
+      display: block;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,.45);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--blanc); }
+    .footer-contact-item {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .footer-contact-item svg { width: 14px; height: 14px; stroke: var(--or); fill: none; flex-shrink: 0; margin-top: 3px; }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 36px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,.25);
+      letter-spacing: .05em;
+    }
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-legal a {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,.25);
+      transition: color var(--transition);
+      letter-spacing: .05em;
+    }
+    .footer-legal a:hover { color: var(--or); }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .whatsapp-float:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.45); }
+    .whatsapp-float svg { width: 28px; height: 28px; fill: var(--blanc); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .container { padding: 0 24px; }
+      .properties-grid { grid-template-columns: 1fr 1fr; }
+      .property-card:first-child { grid-row: span 1; }
+      .property-card:first-child .property-card-img { min-height: 320px; }
+      .property-card:first-child .property-name { font-size: 22px; }
+      .destinations-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-slider { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+      .owner-cta-inner { grid-template-columns: 1fr; gap: 48px; }
+      .owner-cta-img { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .hero-ornament { display: none; }
+      .hero-content .container { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: row; text-align: left; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 64px; }
+      .container { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .search-section { position: static; }
+      .search-inner { flex-direction: column; }
+      .search-tabs { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .search-fields { flex-direction: column; }
+      .search-field { border-right: none; border-bottom: 1px solid rgba(255,255,255,.07); height: 56px; }
+      .search-submit { padding: 18px; justify-content: center; }
+      .properties-grid { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .destinations-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn-primary,
+      .hero-ctas .btn-ghost { width: fit-content; }
+      .hero-stats { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .destinations-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .hero-title { font-size: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Navigation principale">
+    <div class="container">
+      <a href="/" class="nav-logo" aria-label="KM Immobilier - Accueil">
+        <span class="logo-main">KM Immobilier</span>
+        <span class="logo-sub">Prestige &amp; Patrimoine</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#biens">Acheter</a></li>
+        <li><a href="#locations">Louer</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact" class="nav-cta">Estimation gratuite</a></li>
+      </ul>
+      <button class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <nav class="nav-mobile" id="navMobile" aria-hidden="true">
+    <a href="#biens" class="nav-mobile-link">Acheter</a>
+    <a href="#locations" class="nav-mobile-link">Louer</a>
+    <a href="#destinations" class="nav-mobile-link">Destinations</a>
+    <a href="#services" class="nav-mobile-link">Services</a>
+    <a href="#contact" class="nav-mobile-link">Contact</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" aria-label="Bannière principale">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-ornament" aria-hidden="true">
+      <div class="hero-ornament-inner"></div>
+    </div>
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-text">
+          <span class="tag hero-tag">Agence Immobilière Premium · Maroc</span>
+          <h1 class="hero-title">
+            L'art de vivre<br /><em>à la marocaine</em>
+          </h1>
+          <p class="hero-subtitle">
+            Riads d'exception, villas de prestige, appartements d'architecte — KM Immobilier vous accompagne dans chaque étape de votre projet.
+          </p>
+          <div class="hero-ctas">
+            <a href="#biens" class="btn-primary">Découvrir nos biens</a>
+            <a href="#contact" class="btn-ghost">Estimation gratuite</a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Chiffres clés">
+          <div class="hero-stat">
+            <span class="hero-stat-num">120<span style="color:var(--or);font-size:24px">+</span></span>
+            <span class="hero-stat-label">Biens gérés</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">4</span>
+            <span class="hero-stat-label">Villes</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">98<span style="color:var(--or);font-size:24px">%</span></span>
+            <span class="hero-stat-label">Satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── SEARCH BAR ─── -->
+  <section class="search-section" aria-label="Recherche de biens">
+    <div class="search-inner container">
+      <div class="search-tabs" role="tablist">
+        <button class="search-tab active" role="tab" aria-selected="true" data-tab="achat">Achat</button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="location-ld">Location</button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="vacances">Vacances</button>
+      </div>
+      <div class="search-fields">
+        <div class="search-field">
+          <label for="search-ville">Ville</label>
+          <select id="search-ville" aria-label="Choisir une ville">
+            <option value="">Toutes les villes</option>
+            <option>Marrakech</option>
+            <option>Casablanca</option>
+            <option>Tanger</option>
+            <option>Agadir</option>
+            <option>Rabat</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="search-type">Type de bien</label>
+          <select id="search-type" aria-label="Choisir un type de bien">
+            <option value="">Tous les types</option>
+            <option>Villa</option>
+            <option>Riad</option>
+            <option>Appartement</option>
+            <option>Penthouse</option>
+            <option>Terrain</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="search-budget">Budget maximum</label>
+          <select id="search-budget" aria-label="Choisir un budget">
+            <option value="">Sans limite</option>
+            <option>1 000 000 MAD</option>
+            <option>2 500 000 MAD</option>
+            <option>5 000 000 MAD</option>
+            <option>10 000 000 MAD</option>
+            <option>10 000 000+ MAD</option>
+          </select>
+        </div>
+      </div>
+      <button class="search-submit" aria-label="Lancer la recherche">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        Rechercher
+      </button>
+    </div>
+  </section>
+
+  <!-- ─── FEATURED PROPERTIES ─── -->
+  <section class="featured" id="biens" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <span class="section-label">Sélection exclusive</span>
+          <h2 class="section-title" id="featured-title">Biens <em>d'exception</em></h2>
+        </div>
+        <a href="#" class="section-link" aria-label="Voir tous les biens">Voir tout le catalogue</a>
+      </div>
+      <div class="properties-grid">
+        <!-- Carte 1 — Grande -->
+        <article class="property-card reveal">
+          <img class="property-card-img"
+            src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=900&q=80"
+            alt="Villa avec piscine à Marrakech"
+            loading="lazy" />
+          <div class="property-overlay">
+            <span class="property-badge">Exclusivité</span>
+            <button class="property-fav" aria-label="Ajouter aux favoris">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="property-meta">
+              <span class="property-meta-item">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                5 chambres
+              </span>
+              <span class="property-meta-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                480 m²
+              </span>
+            </div>
+            <h3 class="property-name">Villa Palmeraie</h3>
+            <p class="property-location">Marrakech — Palmeraie</p>
+            <p class="property-price">12 500 000 MAD</p>
+          </div>
+        </article>
+        <!-- Carte 2 -->
+        <article class="property-card reveal reveal-delay-1">
+          <img class="property-card-img"
+            src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700&q=80"
+            alt="Riad traditionnel en médina"
+            loading="lazy" />
+          <div class="property-overlay">
+            <span class="property-badge">Nouveauté</span>
+            <button class="property-fav" aria-label="Ajouter aux favoris">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="property-meta">
+              <span class="property-meta-item">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                4 suites
+              </span>
+              <span class="property-meta-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                280 m²
+              </span>
+            </div>
+            <h3 class="property-name">Riad Al Baraka</h3>
+            <p class="property-location">Marrakech — Médina</p>
+            <p class="property-price">4 800 000 MAD</p>
+          </div>
+        </article>
+        <!-- Carte 3 -->
+        <article class="property-card reveal reveal-delay-2">
+          <img class="property-card-img"
+            src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80"
+            alt="Penthouse vue mer à Tanger"
+            loading="lazy" />
+          <div class="property-overlay">
+            <div class="property-meta">
+              <span class="property-meta-item">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                3 chambres
+              </span>
+              <span class="property-meta-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                210 m²
+              </span>
+            </div>
+            <h3 class="property-name">Penthouse Détroit</h3>
+            <p class="property-location">Tanger — Corniche</p>
+            <p class="property-price">7 200 000 MAD</p>
+          </div>
+        </article>
+        <!-- Carte 4 -->
+        <article class="property-card reveal reveal-delay-3">
+          <img class="property-card-img"
+            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80"
+            alt="Appartement haussmannien à Casablanca"
+            loading="lazy" />
+          <div class="property-overlay">
+            <span class="property-badge">Prestige</span>
+            <div class="property-meta">
+              <span class="property-meta-item">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                4 chambres
+              </span>
+              <span class="property-meta-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                320 m²
+              </span>
+            </div>
+            <h3 class="property-name">Résidence Anfa</h3>
+            <p class="property-location">Casablanca — Anfa</p>
+            <p class="property-price">6 900 000 MAD</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DESTINATIONS ─── -->
+  <section class="destinations" id="destinations" aria-labelledby="destinations-title">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Nos marchés</span>
+        <h2 class="section-title" style="color:var(--blanc)" id="destinations-title">Destinations <em>phares</em></h2>
+      </div>
+      <div class="destinations-grid">
+        <a href="#" class="destination-card reveal" aria-label="Voir les biens à Marrakech">
+          <img class="destination-img"
+            src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=600&q=80"
+            alt="Marrakech - Ville ocre" loading="lazy" />
+          <div class="destination-overlay">
+            <span class="destination-count">24 biens disponibles</span>
+            <span class="destination-name">Marrakech</span>
+            <span class="destination-cta">Explorer</span>
+          </div>
+        </a>
+        <a href="#" class="destination-card reveal reveal-delay-1" aria-label="Voir les biens à Casablanca">
+          <img class="destination-img"
+            src="https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=600&q=80"
+            alt="Casablanca - Métropole" loading="lazy" />
+          <div class="destination-overlay">
+            <span class="destination-count">17 biens disponibles</span>
+            <span class="destination-name">Casablanca</span>
+            <span class="destination-cta">Explorer</span>
+          </div>
+        </a>
+        <a href="#" class="destination-card reveal reveal-delay-2" aria-label="Voir les biens à Tanger">
+          <img class="destination-img"
+            src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80"
+            alt="Tanger - Détroit de Gibraltar" loading="lazy" />
+          <div class="destination-overlay">
+            <span class="destination-count">11 biens disponibles</span>
+            <span class="destination-name">Tanger</span>
+            <span class="destination-cta">Explorer</span>
+          </div>
+        </a>
+        <a href="#" class="destination-card reveal reveal-delay-3" aria-label="Voir les biens à Agadir">
+          <img class="destination-img"
+            src="https://images.unsplash.com/photo-1590418606746-018840f9ced0?w=600&q=80"
+            alt="Agadir - Bord de mer" loading="lazy" />
+          <div class="destination-overlay">
+            <span class="destination-count">8 biens disponibles</span>
+            <span class="destination-name">Agadir</span>
+            <span class="destination-cta">Explorer</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <section class="stats-section" aria-label="Nos chiffres clés">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <span class="stat-num"><span class="count-up" data-target="120">0</span><span class="stat-suffix">+</span></span>
+          <span class="stat-label">Biens gérés</span>
+        </div>
+        <div class="stat-card reveal reveal-delay-1">
+          <span class="stat-num"><span class="count-up" data-target="4">0</span></span>
+          <span class="stat-label">Villes couvertes</span>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <span class="stat-num"><span class="count-up" data-target="98">0</span><span class="stat-suffix">%</span></span>
+          <span class="stat-label">Clients satisfaits</span>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <span class="stat-num"><span class="count-up" data-target="8">0</span></span>
+          <span class="stat-label">Années d'expertise</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─── -->
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <span class="section-label">Notre expertise</span>
+          <h2 class="section-title" id="services-title">Un service <em>sur mesure</em></h2>
+        </div>
+      </div>
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <span class="service-num" aria-hidden="true">01</span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M6 42V18L24 6l18 12v24H30V28H18v14H6z"/></svg>
+          </div>
+          <h3 class="service-name">Vente immobilière</h3>
+          <p class="service-desc">Nous accompagnons vendeurs et acheteurs de bout en bout, de l'estimation à la signature chez le notaire. Photographie professionnelle, diffusion nationale et internationale incluses.</p>
+          <a href="#" class="service-link" aria-label="En savoir plus sur la vente immobilière">En savoir plus</a>
+        </article>
+        <article class="service-card reveal reveal-delay-1">
+          <span class="service-num" aria-hidden="true">02</span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M8 36V20h8V12h16v8h8v16H8z"/><path d="M20 36V28h8v8"/></svg>
+          </div>
+          <h3 class="service-name">Location longue durée</h3>
+          <p class="service-desc">Sélection rigoureuse des locataires, rédaction des contrats conformes à la loi marocaine, état des lieux complet. Service complet pour propriétaires résidents et non-résidents.</p>
+          <a href="#" class="service-link" aria-label="En savoir plus sur la location longue durée">En savoir plus</a>
+        </article>
+        <article class="service-card reveal reveal-delay-2">
+          <span class="service-num" aria-hidden="true">03</span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M40 20c0 14-16 24-16 24S8 34 8 20a16 16 0 0 1 32 0z"/><circle cx="24" cy="20" r="4"/></svg>
+          </div>
+          <h3 class="service-name">Location vacances</h3>
+          <p class="service-desc">Gestion clé en main de vos biens saisonniers. Conciergerie intégrée, ménage, accueil des hôtes. Rendements locatifs optimisés sur les meilleures périodes touristiques.</p>
+          <a href="#" class="service-link" aria-label="En savoir plus sur la location vacances">En savoir plus</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section class="testimonials" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Ils nous font confiance</span>
+        <h2 class="section-title" id="testimonials-title">Ce que disent <em>nos clients</em></h2>
+      </div>
+      <div class="testimonials-slider">
+        <blockquote class="testimonial-card reveal">
+          <span class="testimonial-quote" aria-hidden="true">"</span>
+          <p class="testimonial-text">KM Immobilier a trouvé notre riad à Marrakech en moins de trois semaines. Un service d'une discrétion et d'un professionnalisme rares.</p>
+          <div class="testimonial-divider" aria-hidden="true"></div>
+          <cite>
+            <span class="testimonial-author">Sophie &amp; Thomas M.</span>
+            <span class="testimonial-origin">France — Acheteurs</span>
+          </cite>
+        </blockquote>
+        <blockquote class="testimonial-card reveal reveal-delay-1">
+          <span class="testimonial-quote" aria-hidden="true">"</span>
+          <p class="testimonial-text">En tant que MRE, je cherchais un interlocuteur de confiance pour gérer mon bien à distance. KM gère tout, je reçois mon reporting chaque mois.</p>
+          <div class="testimonial-divider" aria-hidden="true"></div>
+          <cite>
+            <span class="testimonial-author">Khalid A.</span>
+            <span class="testimonial-origin">Belgique — Propriétaire MRE</span>
+          </cite>
+        </blockquote>
+        <blockquote class="testimonial-card reveal reveal-delay-2">
+          <span class="testimonial-quote" aria-hidden="true">"</span>
+          <p class="testimonial-text">Villa vendue au prix demandé en 6 semaines. L'équipe KM a orchestré les visites, les négociations et les démarches notariales avec une efficacité remarquable.</p>
+          <div class="testimonial-divider" aria-hidden="true"></div>
+          <cite>
+            <span class="testimonial-author">Nadia B.</span>
+            <span class="testimonial-origin">Casablanca — Vendeuse</span>
+          </cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── OWNER CTA ─── -->
+  <section class="owner-cta" id="contact" aria-labelledby="owner-cta-title">
+    <div class="container">
+      <div class="owner-cta-inner">
+        <div class="owner-cta-img reveal">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80"
+            alt="Conseiller KM Immobilier" loading="lazy" />
+        </div>
+        <div class="owner-cta-text reveal reveal-delay-1">
+          <span class="section-label" style="margin-bottom:20px;display:flex">Propriétaires</span>
+          <h2 class="owner-cta-title" id="owner-cta-title">
+            Confiez votre bien<br />à des <em>experts</em>
+          </h2>
+          <p class="owner-cta-desc">
+            Que vous souhaitiez vendre, louer ou simplement connaître la valeur de votre patrimoine, notre équipe vous accompagne avec discrétion et efficacité.
+          </p>
+          <ul class="owner-promises" aria-label="Nos engagements">
+            <li>Estimation gratuite et sans engagement</li>
+            <li>Photographie professionnelle offerte</li>
+            <li>Diffusion sur +30 portails nationaux et internationaux</li>
+            <li>Accompagnement juridique et notarial complet</li>
+            <li>Reporting mensuel pour les propriétaires non-résidents</li>
+          </ul>
+          <a href="#" class="btn-primary">Obtenir mon estimation gratuite</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-main">KM Immobilier</span>
+          <span class="logo-sub">Prestige &amp; Patrimoine</span>
+          <p>Agence immobilière haut de gamme au Maroc. Vente, location longue durée et vacances à Marrakech, Casablanca, Tanger et Agadir.</p>
+          <div class="footer-socials" aria-label="Réseaux sociaux">
+            <a href="#" class="footer-social" aria-label="Instagram KM Immobilier">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Facebook KM Immobilier">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="LinkedIn KM Immobilier">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <span class="footer-col-title">Navigation</span>
+          <ul class="footer-links" role="list">
+            <li><a href="#">Acheter</a></li>
+            <li><a href="#">Louer</a></li>
+            <li><a href="#">Location vacances</a></li>
+            <li><a href="#">Confier un bien</a></li>
+            <li><a href="#">À propos</a></li>
+            <li><a href="#">Blog &amp; Guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">Destinations</span>
+          <ul class="footer-links" role="list">
+            <li><a href="#">Marrakech</a></li>
+            <li><a href="#">Casablanca</a></li>
+            <li><a href="#">Tanger</a></li>
+            <li><a href="#">Agadir</a></li>
+            <li><a href="#">Rabat</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">Contact</span>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.1 6.1l1.93-1.93a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +212 6 00 00 00 00
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            contact@km-immobilier.ma
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Marrakech · Casablanca<br />Tanger · Agadir
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 KM Immobilier. Tous droits réservés.</p>
+        <nav class="footer-legal" aria-label="Liens légaux">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── WHATSAPP FLOAT ─── -->
+  <a href="https://wa.me/212600000000" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Nous contacter sur WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ─── JAVASCRIPT ─── -->
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Hero background animation
+    const heroBg = document.getElementById('heroBg');
+    setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+    // Menu burger mobile
+    const burger = document.getElementById('navBurger');
+    const mobileNav = document.getElementById('navMobile');
+    burger.addEventListener('click', () => {
+      const open = burger.classList.toggle('open');
+      mobileNav.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+      mobileNav.setAttribute('aria-hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.querySelectorAll('.nav-mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        mobileNav.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Search tabs
+    document.querySelectorAll('.search-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.search-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Counter animation
+    const countEls = document.querySelectorAll('.count-up');
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1800;
+        const start = performance.now();
+        const animate = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target);
+          if (progress < 1) requestAnimationFrame(animate);
+          else el.textContent = target;
+        };
+        requestAnimationFrame(animate);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    countEls.forEach(el => countObserver.observe(el));
+
+    // Favoris toggle
+    document.querySelectorAll('.property-fav').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const svg = btn.querySelector('svg path');
+        const isFav = btn.dataset.fav === 'true';
+        btn.dataset.fav = !isFav;
+        svg.style.fill = isFav ? 'none' : '#C9A96E';
+        svg.style.stroke = isFav ? 'var(--blanc)' : '#C9A96E';
+        btn.setAttribute('aria-label', isFav ? 'Ajouter aux favoris' : 'Retirer des favoris');
+      });
+    });
+  </script>
+</body>
+</html>
